@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Academy - Профессиональное IT-образование</title>
+    <style>
+        /* Базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 1rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #3498db;
+            border-radius: 4px;
+        }
+
+        /* Основные секции */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Карточки курсов */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Преподаватели */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .teacher-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+
+        /* Контакты */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1>IT Academy</h1>
+            <div class="nav-links">
+                <a href="#courses">Курсы</a>
+                <a href="#teachers">Преподаватели</a>
+                <a href="#contacts">Контакты</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Секция курсов -->
+        <section id="courses">
+            <h2>Наши курсы</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>Веб-разработка</h3>
+                    <p>HTML, CSS, JavaScript, React</p>
+                    <p>Продолжительность: 6 месяцев</p>
+                    <button onclick="showForm('Веб-разработка')">Записаться</button>
+                </div>
+                <div class="course-card">
+                    <h3>Python Pro</h3>
+                    <p>Основы Python, Django, Data Science</p>
+                    <p>Продолжительность: 8 месяцев</p>
+                    <button onclick="showForm('Python Pro')">Записаться</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция преподавателей -->
+        <section id="teachers">
+            <h2>Наши преподаватели</h2>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <img src="https://source.unsplash.com/200x200/?developer" alt="Преподаватель">
+                    <h3>Иван Петров</h3>
+                    <p>Full-stack разработчик</p>
+                    <p>Опыт: 10 лет</p>
+                </div>
+                <div class="teacher-card">
+                    <img src="https://source.unsplash.com/200x200/?programmer" alt="Преподаватель">
+                    <h3>Анна Смирнова</h3>
+                    <p>Data Science специалист</p>
+                    <p>Опыт: 8 лет</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция контактов -->
+        <section id="contacts">
+            <h2>Контакты</h2>
+            <div class="contact-section">
+                <div>
+                    <h3>Наши контакты</h3>
+                    <p>Адрес: Москва, ул. IT-Академическая, 15</p>
+                    <p>Телефон: +7 (495) 123-45-67</p>
+                    <p>Email: info@it-academy.ru</p>
+                </div>
+                <form class="contact-form" onsubmit="submitForm(event)">
+                    <h3>Форма обратной связи</h3>
+                    <input type="text" placeholder="Имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <textarea rows="4" placeholder="Сообщение" required></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <h2>Запись на курс: <span id="courseName"></span></h2>
+            <form onsubmit="submitCourseForm(event)">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Ваш email" required>
+                <input type="tel" placeholder="Телефон" required>
+                <button type="submit">Отправить заявку</button>
+                <button type="button" onclick="closeModal()">Закрыть</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Управление модальным окном
+        function showForm(courseName) {
+            document.getElementById('courseName').textContent = courseName;
+            document.getElementById('modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        // Закрытие по клику вне окна
+        window.onclick = function(event) {
+            if (event.target === document.getElementById('modal')) {
+                closeModal();
+            }
+        }
+
+        // Обработка форм
+        function submitCourseForm(e) {
+            e.preventDefault();
+            alert('Заявка отправлена! Мы свяжемся с вами в ближайшее время.');
+            closeModal();
+        }
+
+        function submitForm(e) {
+            e.preventDefault();
+            alert('Сообщение отправлено! Спасибо за обратную связь.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
